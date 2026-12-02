@@ -8,3 +8,4 @@ mss>=10.2,<11
 numpy>=2.5,<3
 Pillow>=12,<13
 pywin32>=312,<313
+websockets>=15,<16

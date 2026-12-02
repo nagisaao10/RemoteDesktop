@@ -13,5 +13,8 @@
     "default_fps": 30,
     "x264_preset": "veryfast",
     "use_qsv": false,
-    "keep_awake": true
+    "keep_awake": true,
+    "relay_url": "wss://desk.lunags.jp",
+    "pc_name": "example-pc",
+    "host_secret": "set-a-separate-long-random-secret"
 }

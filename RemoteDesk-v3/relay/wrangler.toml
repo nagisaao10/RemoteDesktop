@@ -1,0 +1,15 @@
+routes = [
+  { pattern = "desk.lunags.jp/*", zone_name = "lunags.jp" }
+]
+
+name = "remotedesk-v3-relay"
+main = "src/index.ts"
+compatibility_date = "2026-12-02"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "RemoteDeskRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RemoteDeskRoom"]
