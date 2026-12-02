@@ -1,9 +1,10 @@
-# RemoteDesk-v3 launcher
-# Starts server.py --plain and the Cloudflare Tunnel in separate windows.
+# RemoteDesk-v3 launcher (relay mode)
+# Starts server.py --plain and agent.py in separate windows.
+# To stop, press Ctrl+C in each window.
 
-$serverDir = "D:\Programming\RemoteDesktop\RemoteDesk-v3"
+$serverDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
-# 1. Server in a new window
+# 1. Server in a new window (plain HTTP on 127.0.0.1 only; the relay is the entrance)
 Start-Process powershell -ArgumentList @(
     "-NoExit",
     "-Command",
@@ -13,11 +14,11 @@ Start-Process powershell -ArgumentList @(
 # Give the server a moment to start listening
 Start-Sleep -Seconds 2
 
-# 2. Tunnel in a new window
+# 2. Relay agent in a new window
 Start-Process powershell -ArgumentList @(
     "-NoExit",
     "-Command",
-    "cd `"$env:USERPROFILE`"; cloudflared tunnel run remotedesk"
+    "cd `"$serverDir`"; py agent.py"
 )
 
 Write-Host "Started. To stop, press Ctrl+C in each window."
