@@ -81,7 +81,14 @@ py server.py --set-passwords
 
 ### 3.1 中継モード（標準）
 
-2つのウィンドウで起動します：
+`start.ps1` を実行すると、サーバーと agent が別々のウィンドウで起動します：
+
+```powershell
+cd （RemoteDesk-v3 フォルダ）
+.\start.ps1
+```
+
+個別に起動する場合は、2つのウィンドウでそれぞれ実行します：
 
 ```powershell
 cd （RemoteDesk-v3 フォルダ）
@@ -115,7 +122,7 @@ py server.py --cert cert.pem --key key.pem
 
 ### 3.3 トンネルモード（代替）
 
-`py server.py --plain` に加えて、Tailscale Funnel または Cloudflare Tunnel を起動します。手順は `docs/tunnel.md` を参照してください。
+`py server.py --plain` に加えて、Tailscale Funnel または Cloudflare Tunnel を起動します。Funnel の場合は `start-funnel.ps1` でまとめて起動できます。手順の詳細は `docs/tunnel.md` を参照してください。
 
 ### 3.4 再起動時の注意
 
@@ -129,7 +136,7 @@ py server.py --cert cert.pem --key key.pem
 2. `config.json` で決めます：
    - `pc_name`：英小文字・数字・ハイフン、3〜24文字。他の PC と重複不可。予約語（`api` / `agent` / `pc` / `admin` / `login`）は使えません
    - `host_secret`：その PC 専用の合言葉。他の PC とは別物にしてください
-3. `py server.py --plain` と `py agent.py` を起動します
+3. `start.ps1` を実行します（`py server.py --plain` と `py agent.py` が別々のウィンドウで起動します）
 
 **agent が最初に中継へ接続した時点で、その名前はその合言葉で確保されます。**
 
@@ -232,7 +239,7 @@ npx wrangler deploy
 
 | 症状 | 原因と対処 |
 |---|---|
-| 「PC is offline」と出る | PC 側で server.py / agent.py が起動していない。両方を起動する |
+| 「PC is offline」と出る | PC 側で server.py / agent.py が起動していない。`start.ps1` で両方を起動する |
 | agent に `InvalidURI` が繰り返される | `relay_url` の形式不正。`wss://` で始まる完全な URL か、値に余計な文字が入っていないか確認 |
 | agent に `InvalidStatus` が繰り返される | 接続先で中継が受けていない。中継のデプロイと Route の登録を確認（第7章の routes の注意） |
 | agent は無言なのに繋がらない | 合言葉がその名前の登録と違う可能性。`pc_name` と `host_secret` の組を確認（違う名前で試すと切り分けできる） |
