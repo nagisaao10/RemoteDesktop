@@ -1,0 +1,7 @@
+# RemoteDesk secrets and local state
+**/devices.json
+**/config.json
+**/cert.pem
+**/key.pem
+__pycache__/
+*.pyc

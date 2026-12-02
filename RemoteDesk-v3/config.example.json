@@ -1,0 +1,17 @@
+{
+    "port": 8443,
+    "otp_digits": 8,
+    "otp_ttl_seconds": 300,
+    "otp_max_attempts": 5,
+    "nonce_ttl_seconds": 60,
+    "password_max_attempts": 5,
+    "lockout_base_seconds": 900,
+    "session_idle_seconds": 1800,
+    "session_max_seconds": 28800,
+    "default_monitor": 0,
+    "default_width": 1920,
+    "default_fps": 30,
+    "x264_preset": "veryfast",
+    "use_qsv": false,
+    "keep_awake": true
+}
