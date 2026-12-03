@@ -3,8 +3,8 @@ import io
 import mss
 from PIL import Image
 
-WIDTH = 1280
-QUALITY = 60
+WIDTH = 854
+QUALITY = 50
 INTERVAL = 0.1
 
 

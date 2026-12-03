@@ -19,13 +19,32 @@ async def proxy(ws, frame, port):
   res={'t':'res','id':frame['id'],'s':502,'ct':'text/plain; charset=utf-8','sc':None,'b':'local server unavailable'}
  await ws.send(json.dumps(res))
 async def pump(relay, sid, lws, streams):
+ # JPEG frames are binary; when the relay link is slow, older frames are
+ # dropped and only the newest one is sent, so delay stops accumulating.
+ # Text frames (input / signalling) are never dropped.
+ latest = None
+ sender = None
+ async def send_latest():
+  nonlocal latest, sender
+  try:
+   while latest is not None:
+    frame = latest; latest = None
+    await relay.send(json.dumps({'t':'wsb','id':sid,'d':base64.b64encode(frame).decode()}))
+  except Exception: pass
+  finally:
+   sender = None
+   if latest is not None:
+    sender = asyncio.ensure_future(send_latest())
  try:
   async for msg in lws:
-   if isinstance(msg, bytes): await relay.send(json.dumps({'t':'wsb','id':sid,'d':base64.b64encode(msg).decode()}))
+   if isinstance(msg, bytes):
+    latest = msg
+    if sender is None: sender = asyncio.ensure_future(send_latest())
    else: await relay.send(json.dumps({'t':'ws','id':sid,'d':msg}))
  except Exception: pass
  finally:
   streams.pop(sid, None)
+  if sender is not None: sender.cancel()
   try: await relay.send(json.dumps({'t':'ws-close','id':sid}))
   except Exception: pass
 async def open_stream(relay, frame, port, streams, tasks):
